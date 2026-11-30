@@ -50,6 +50,8 @@ if uploaded_file is not None:
         with st.spinner("Processing image..."):
 
             model = load_model(MODEL_PATHS[model_choice])
+            st.write("Loaded model:", MODEL_PATHS[model_choice])
+            st.write("Model classes:", model.names)
 
             results = model.predict(
                 source=np.array(image),
